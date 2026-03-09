@@ -1,0 +1,29 @@
+[project]
+name = "notebooklm-mcp"
+version = "0.1.0"
+description = "MCP server for Google NotebookLM — use NotebookLM as a research tool from Claude Code, Codex, or any MCP client."
+authors = [{name = "Artiom Bell"}]
+requires-python = ">=3.11"
+license = {text = "MIT"}
+keywords = ["mcp", "notebooklm", "ai", "research", "claude"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.scripts]
+notebooklm-mcp = "notebooklm_mcp.server:main"
+
+[project.optional-dependencies]
+notebooklm = ["notebooklm-py[browser]"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-v --tb=short"
